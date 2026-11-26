@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sakuga Send — veraetogrex_portfolio</title>
+<link rel="stylesheet" href="mockup/_shared/nocturne.css"><!-- Geist; without it the page falls back to system-ui -->
+<link rel="stylesheet" href="style.css">
+<script src="sakuga-core.js"></script>
+</head>
+<body>
+<!-- Sakuga Send · the whole VECTOR Bank send-money screen · HTML/CSS/JS + Sakuga VFX core (MIT, sakuga-core.js) · github.com/veraetogrex-portfolio -->
+<!-- The film: open index.html?autoplay -->
+<div class="fit" id="fit">
+<div class="app" id="app">
+<nav class="side" aria-label="Main">
+  <div class="logo">VECTOR<i>.</i></div>
+  <a href="#" id="navHome" class="on">Home</a><a href="#">Accounts</a><a href="#" id="navPay">Payments</a><a href="#">Cards</a><a href="#">Savings</a><a href="#">Insights</a>
+  <div class="me"><img class="av" src="assets/maya.jpg" alt=""><div><b>Maya Chen</b><span>Personal</span></div></div>
+</nav>
+<header class="top">
+  <h1 id="title">Good evening, Maya</h1><div class="crumb" id="crumb">Thursday, Nov 26</div>
+  <div class="search">Search</div>
+  <button class="bell" aria-label="Notifications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d1a4a" stroke-width="2.4" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+</header>
+
+<div class="screen" id="home">
+  <section class="home" aria-label="Overview">
+    <div class="balance"><div><small>Everyday •• 4417</small><b>$2,418.40</b></div><div class="spend">November spend<b>$1,204.60</b></div></div>
+    <div class="actions">
+      <button class="act main" id="sendBtn"><b>Send money</b><span>to a friend</span></button>
+      <button class="act"><b>Request</b><span>ask to pay back</span></button>
+      <button class="act"><b>Top up</b><span>from card •• 0921</span></button>
+      <button class="act"><b>Pay bills</b><span>3 due this week</span></button>
+    </div>
+    <div class="box split"><h2>Split with friends <span>2 open</span></h2>
+      <div class="srow hl"><img class="meal" src="assets/nori-dinner.jpg" alt=""><img class="av" src="assets/theo.jpg" alt=""><div><b>Dinner at Nori · Tue</b><span>Theo paid $172.00 · your half is $86.00</span></div><b>$86.00</b></div>
+      <div class="srow"><img class="av" src="assets/ana.jpg" alt=""><div><b>Cabin weekend</b><span>Ana · 4 people · due Sun</span></div><b>$120.00</b></div>
+    </div>
+    <div class="two">
+      <div class="box week"><h2>This week <span>$318.45</span></h2><div class="bars"><i style="--h:34px">M</i><i style="--h:62px">T</i><i style="--h:28px">W</i><i class="hot" style="--h:96px">T</i><i style="--h:40px">F</i><i style="--h:54px">S</i><i style="--h:22px">S</i></div></div>
+      <div class="box up"><h2>Upcoming</h2><div style="margin-top:10px"><p><b>Rent <span>Dec 1</span></b><b>$1,450.00</b></p><p><b>Phone <span>Nov 28</span></b><b>$32.00</b></p><p><b>Gym <span>Nov 30</span></b><b>$45.00</b></p></div></div>
+    </div>
+  </section>
+</div>
+
+<div class="screen" id="send">
+  <ol class="steps" aria-label="Steps"><li class="cur"><i>1</i>Who</li><li><i>2</i>How much</li><li><i>3</i>Split</li><li><i>4</i>Confirm</li></ol>
+  <section class="card box" id="card" aria-label="Send">
+    <div class="lbl">To</div>
+    <div class="people" id="people">
+      <div id="pTheo" role="button" tabindex="0" aria-pressed="false"><img class="av" src="assets/theo.jpg" alt="">Theo</div>
+      <div role="button" aria-disabled="true" title="Not in the Nori split"><img class="av" src="assets/ana.jpg" alt="">Ana</div>
+      <div role="button" aria-disabled="true" title="Not in the Nori split"><img class="av" src="assets/sam.jpg" alt="">Sam</div>
+      <div role="button" aria-disabled="true" title="Not in the Nori split"><img class="av" src="assets/leo.jpg" alt="">Leo</div>
+      <div role="button" aria-disabled="true" title="Not in the Nori split"><img class="av" src="assets/mia.jpg" alt="">Mia</div>
+    </div>
+    <div class="lbl" style="margin-top:22px">Amount</div>
+    <div class="amount" id="amount">$0.00</div>
+    <div class="slider" id="slider"><div class="rail"></div><div class="fill" id="fillBar"></div><div class="thumb" id="thumb" role="slider" tabindex="0" aria-label="Amount" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0" aria-disabled="true"></div></div>
+    <div class="splitrow"><div><b>Split dinner at Nori</b><span id="splitNote">Theo paid $172.00 · not split yet</span></div><div class="tg" id="tg" role="switch" tabindex="0" aria-checked="false" aria-label="Split dinner at Nori" aria-disabled="true"><i class="flood" id="flood"></i><i class="knob" id="knob"></i></div></div>
+    <div class="details">
+      <p><span>Note</span><span class="note"><img src="assets/nori-dinner.jpg" alt=""><b>Dinner at Nori, Tue</b></span></p>
+      <p><span>From</span><b>Everyday •• 4417</b></p>
+      <p><span>Arrives</span><b>Instantly · $0.00 fee</b></p>
+    </div>
+    <div class="holdwrap" id="holdwrap">
+      <fx-back id="back"></fx-back>
+      <button class="hold" id="hold" tabindex="-1"><div class="segs" id="segs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b id="holdLabel">Hold to send $86.00</b></button>
+      <div class="cover" id="cover" role="button" tabindex="0" aria-label="Lift the guard" aria-disabled="true"><span>Lift the guard · hold to send</span></div>
+    </div>
+  </section>
+</div>
+
+<div class="screen" id="sent">
+  <section class="sentcard box" id="sentCard" aria-label="Sent" role="status">
+    <div class="chk" aria-hidden="true"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+    <div class="who"><img class="av" src="assets/theo.jpg" alt=""><b>Sent to Theo</b></div>
+    <div class="sub" id="rSub">Dinner at Nori · Theo paid $172.00, your half</div>
+    <div class="rcpt"><p><span>Amount</span><b id="rAmount">$86.00</b></p><p><span>To</span><b>Theo Park · @theopark</b></p><p><span>Arrived</span><b>8:42 PM · instantly</b></p><p><span>Reference</span><b>VB-20841</b></p></div>
+    <div class="chips"><div><img class="av" src="assets/theo.jpg" alt=""><span id="rChip">Nori split · settled</span></div><div>Share receipt</div></div>
+    <button class="donebtn" id="done">Done</button>
+  </section>
+</div>
+
+<aside class="aside" aria-label="Account">
+  <div id="asideSend"><div class="bal2"><small>Everyday •• 4417</small><b id="bal">$2,418.40</b><div class="after" id="after">Enter an amount</div></div></div>
+  <div class="box"><h2>Recent</h2><div class="list" id="list">
+    <p class="new" id="newRow"><b>Theo Park <span>Just now</span></b><b id="rowAmount">−$86.00</b></p>
+    <p><b>Cinema City <span>Tue</span></b><b>−$24.00</b></p><p><b>Metro card <span>Sat</span></b><b>−$30.00</b></p><p><b>Salary <span>Nov 20</span></b><b>+$3,200.00</b></p><p><b>Coffee Lab <span>Nov 19</span></b><b>−$4.80</b></p><p><b>Green Grocer <span>Nov 18</span></b><b>−$41.25</b></p>
+  </div></div>
+  <div id="asideHome"><div class="box"><h2>Friends <span>5</span></h2><div class="friends"><div><img class="av" src="assets/theo.jpg" alt="">Theo</div><div><img class="av" src="assets/ana.jpg" alt="">Ana</div><div><img class="av" src="assets/sam.jpg" alt="">Sam</div><div><img class="av" src="assets/leo.jpg" alt="">Leo</div><div><img class="av" src="assets/mia.jpg" alt="">Mia</div></div></div></div>
+</aside>
+
+<svg id="focus" viewBox="0 0 1440 900" aria-hidden="true"><g id="focusG" transform="translate(776 810)" fill="#1d1a4a"><polygon points="406,-3 1100,-20 1100,6"></polygon><polygon points="331,45 1092,129 1087,168"></polygon><polygon points="371,112 1059,297 1046,341"></polygon><polygon points="369,154 1022,406 1008,440"></polygon><polygon points="320,197 948,559 924,596"></polygon><polygon points="284,248 841,709 815,739"></polygon><polygon points="283,283 792,763 765,791"></polygon><polygon points="224,346 611,915 586,931"></polygon><polygon points="186,351 525,967 505,977"></polygon><polygon points="117,326 383,1031 360,1040"></polygon><polygon points="97,395 274,1065 249,1071"></polygon><polygon points="33,368 120,1093 75,1097"></polygon><polygon points="-13,375 -20,1100 -56,1099"></polygon><polygon points="-96,401 -235,1075 -278,1064"></polygon><polygon points="-118,352 -335,1048 -365,1038"></polygon><polygon points="-207,372 -524,967 -547,954"></polygon><polygon points="-196,294 -599,923 -623,907"></polygon><polygon points="-265,285 -739,815 -760,795"></polygon><polygon points="-279,246 -814,739 -835,716"></polygon><polygon points="-365,219 -932,584 -953,549"></polygon><polygon points="-360,156 -1001,455 -1017,419"></polygon><polygon points="-400,128 -1041,355 -1054,314"></polygon><polygon points="-407,44 -1092,133 -1095,101"></polygon><polygon points="-340,3 -1100,28 -1100,-10"></polygon><polygon points="-335,-34 -1096,-98 -1093,-125"></polygon><polygon points="-353,-89 -1070,-257 -1064,-279"></polygon><polygon points="-322,-125 -1030,-386 -1021,-409"></polygon><polygon points="-286,-170 -957,-542 -934,-581"></polygon><polygon points="-266,-220 -856,-691 -838,-713"></polygon><polygon points="-253,-265 -770,-786 -751,-803"></polygon><polygon points="-238,-358 -623,-906 -595,-925"></polygon><polygon points="-156,-300 -518,-970 -496,-982"></polygon><polygon points="-124,-334 -402,-1024 -361,-1039"></polygon><polygon points="-76,-323 -276,-1065 -230,-1076"></polygon><polygon points="-23,-344 -91,-1096 -54,-1099"></polygon><polygon points="12,-383 10,-1100 57,-1099"></polygon><polygon points="93,-389 241,-1073 269,-1067"></polygon><polygon points="113,-328 337,-1047 377,-1033"></polygon><polygon points="189,-362 495,-982 522,-968"></polygon><polygon points="230,-341 594,-926 634,-899"></polygon><polygon points="289,-292 758,-798 789,-767"></polygon><polygon points="278,-217 855,-692 877,-664"></polygon><polygon points="282,-176 927,-592 939,-573"></polygon><polygon points="324,-148 993,-474 1009,-438"></polygon><polygon points="364,-88 1064,-281 1075,-235"></polygon><polygon points="423,-41 1093,-123 1096,-91"></polygon></g></svg>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
